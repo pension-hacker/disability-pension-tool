@@ -64,16 +64,16 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:15px}
 .guideline-table thead th:first-child::before {
   content: "判定平均";
   position: absolute;
-  top: 7px;
-  left: 7px;
+  top: 5px;
+right: 5px;
   font-size: 11px;
 }
 
 .guideline-table thead th:first-child::after {
   content: "程度";
   position: absolute;
-  bottom: 7px;
-  right: 7px;
+  bottom: 5px;
+left: 5px;
   font-size: 11px;
 }
   .guideline-table th,
@@ -253,8 +253,8 @@ function renderGuidelineTable(band, degree) {
       <thead>
         <tr>
           <th></th>
-          ${headers.map(d => `<th>程度（${d}）</th>`).join("")}
-        </tr>
+          ${headers.map(d => `<th>（${d}）</th>`).join("")}
+          </tr>
       </thead>
       <tbody>
   `;
