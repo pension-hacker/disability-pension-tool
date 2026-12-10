@@ -34,6 +34,35 @@ button{width:100%;border:0;border-radius:9px;padding:13px;font-size:15px;font-we
 .secondary{background:#e9edf3;color:#344256}
 .note{font-size:12px;color:#65748a}
 footer{text-align:center;color:#7b8798;font-size:12px;padding:15px}
+.guideline-wrap {
+  overflow-x: auto;
+}
+
+.guideline-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: center;
+}
+
+.guideline-table th,
+.guideline-table td {
+  border: 1px solid #d5dce6;
+  padding: 11px 7px;
+}
+
+.guideline-table th {
+  background: #edf1f7;
+}
+
+.guideline-table .highlight {
+  background: #ffe36e !important;
+  color: #533900;
+  font-weight: bold;
+  outline: 3px solid #d49a00;
+  outline-offset: -3px;
+}
 </style>
 </head>
 <body>
@@ -85,6 +114,13 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:15px}
 </section>
 
 <section class="card">
+  <h2>5．等級判定ガイドライン表</h2>
+  <p class="note">
+    計算結果に該当する枠を黄色で表示します。
+  </p>
+  <div class="guideline-wrap" id="guidelineTable"></div>
+</section>
+  <section class="card">
 <h2>ご利用上の注意</h2>
 <p class="note">
 このツールは、厚生労働省の「精神の障害に係る等級判定ガイドライン」に示される障害等級の目安を参考に、日常生活能力の判定平均と日常生活能力の程度から目安を表示するものです。
@@ -179,7 +215,42 @@ const ranges = [
 "1.5未満"
 ];
 
-function calculate(){
+function renderGuidelineTable(band, degree) {
+  const headers = [5, 4, 3, 2, 1];
+
+  let html = `
+    <table class="guideline-table">
+      <thead>
+        <tr>
+          <th>判定平均</th>
+          ${headers.map(d => `<th>程度（${d}）</th>`).join("")}
+        </tr>
+      </thead>
+      <tbody>
+  `;
+
+  matrix.forEach((row, rowIndex) => {
+    html += `<tr><th>${ranges[rowIndex]}</th>`;
+
+    row.forEach((value, colIndex) => {
+      const selected =
+        rowIndex === band && colIndex === 5 - degree;
+
+      html += `
+        <td class="${selected ? "highlight" : ""}">
+          ${value === null ? "—" : value}
+        </td>
+      `;
+    });
+
+    html += "</tr>";
+  });
+
+  html += "</tbody></table>";
+
+  document.getElementById("guidelineTable").innerHTML = html;
+}
+  function calculate(){
   const scores = names.map((_,i)=>
     Number(document.querySelector(`input[name="q${i}"]:checked`).value)
   );
@@ -223,7 +294,8 @@ function calculate(){
   document.getElementById("explanation").textContent=
     "年金種類：障害"+pension+" ／ 日常生活能力の程度："+degree+"段階";
 
-  return {scores,degree,pension,total,average,result};
+  renderGuidelineTable(band, degree);
+    return {scores,degree,pension,total,average,result};
 }
 
 document.addEventListener("change",calculate);
