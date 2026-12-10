@@ -46,7 +46,36 @@ footer{text-align:center;color:#7b8798;font-size:12px;padding:15px}
   text-align: center;
 }
 
-.guideline-table th,
+.guideline-table th:first-child {
+  position: relative;
+  width: 150px;
+  min-width: 150px;
+  height: 75px;
+  background:
+    linear-gradient(to bottom right,
+      transparent 49.3%,
+      #8995a5 49.7%,
+      #8995a5 50.3%,
+      transparent 50.7%),
+    #edf1f7;
+}
+
+.guideline-table th:first-child::before {
+  content: "判定平均";
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  font-size: 11px;
+}
+
+.guideline-table th:first-child::after {
+  content: "程度";
+  position: absolute;
+  bottom: 7px;
+  right: 7px;
+  font-size: 11px;
+}
+  .guideline-table th,
 .guideline-table td {
   border: 1px solid #d5dce6;
   padding: 11px 7px;
@@ -222,7 +251,7 @@ function renderGuidelineTable(band, degree) {
     <table class="guideline-table">
       <thead>
         <tr>
-          <th>判定平均</th>
+          <th></th>
           ${headers.map(d => `<th>程度（${d}）</th>`).join("")}
         </tr>
       </thead>
